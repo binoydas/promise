@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Promise Day Sono 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap');
+
+:root{
+  --deep:#ff2f6d;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(180deg,#fff0f7,#ffd6e8);
+  color:#5a0030;
+  overflow-x:hidden;
+}
+
+/* FLOATING BACKGROUND */
+.floating{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  color:#ff4f81;
+  animation: floatUp 8s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(110vh) scale(0.6);opacity:0}
+  to{transform:translateY(-10vh) scale(1.2);opacity:1}
+}
+
+/* HERO */
+.hero{
+  min-height:35vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px 20px 5px;
+  position:relative;
+  z-index:2;
+}
+
+.hero h1{
+  font-family:'Great Vibes', cursive;
+  font-size:clamp(3rem,8vw,4.2rem);
+  color:var(--deep);
+  text-shadow:0 0 20px rgba(255,47,109,.5);
+}
+
+.hero p{
+  margin-top:8px;
+  font-size:1.1rem;
+  opacity:0.9;
+}
+
+/* ❤️ GAP HEART */
+.gap-heart{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:-5px 0 5px;
+  position:relative;
+  z-index:3;
+}
+
+.gap-heart span{
+  font-size:3.4rem;
+  animation:
+    heartBeat 1.8s ease-in-out infinite,
+    heartFloat 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(255,47,109,.6));
+}
+
+/* Heart beat */
+@keyframes heartBeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.3)}
+}
+
+/* Gentle floating */
+@keyframes heartFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+}
+
+/* PROMISE SECTION */
+.section{
+  padding:25px 20px 60px;
+  max-width:1100px;
+  margin:auto;
+  margin-top:-15px;
+  position:relative;
+  z-index:2;
+}
+
+.section h2{
+  text-align:center;
+  font-family:'Great Vibes', cursive;
+  font-size:3rem;
+  margin-bottom:35px;
+  color:var(--deep);
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(255,92,138,.25);
+  animation: floatCard 4s ease-in-out infinite;
+  white-space: pre-line;
+  line-height:1.6;
+  min-height:160px;
+}
+
+.card:nth-child(even){
+  animation-delay:1s;
+}
+
+@keyframes floatCard{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* TYPING TEXT */
+.typing{
+  text-align:center;
+  font-size:1.25rem;
+  margin:30px 20px 10px;
+  min-height:2em;
+  position:relative;
+  z-index:2;
+}
+
+/* BUTTON */
+.btn{
+  display:block;
+  margin:30px auto 60px;
+  padding:15px 34px;
+  font-size:1.05rem;
+  color:white;
+  background:linear-gradient(135deg,#ff8fb3,#ff2f6d);
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  box-shadow:0 15px 30px rgba(255,47,109,.5);
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.07);
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(255,214,232,.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:5;
+}
+
+.popup-box{
+  background:white;
+  padding:35px;
+  border-radius:25px;
+  max-width:90%;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.popup-box button{
+  margin-top:20px;
+  padding:10px 22px;
+  border:none;
+  border-radius:20px;
+  background:var(--deep);
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating" id="floating"></div>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/13/audio_9d6c5b7a2c.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+  <h1>Happy Promise Day, Sono 💍</h1>
+  <p>Amar sob promise, sob kotha — ami amar heart theke koitace sono 💖</p>
+</section>
+
+<!-- ❤️ ANIMATED GAP HEART -->
+<div class="gap-heart">
+  <span>💖</span>
+</div>
+
+<section class="section">
+  <h2>Tor Jonno Amar Shob Promises 💕</h2>
+
+  <div class="cards">
+    <div class="card" id="p1"></div>
+    <div class="card" id="p2"></div>
+    <div class="card" id="p3"></div>
+    <div class="card" id="p4"></div>
+    <div class="card" id="p5"></div>
+  </div>
+</section>
+
+<div class="typing" id="typing"></div>
+
+<button class="btn" onclick="openHeart()">💖 Touch my heart sono 💖</button>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <p>
+      Sono, ami tore promise kori — amar last breath obdi ami tore oi vlobashom.<br>
+      Toi amar forever, amar shobkichu 💍💖<br><br>
+      – tor Cutie Pie 💕
+    </p>
+    <button onclick="closeHeart()">Close</button>
+  </div>
+</div>
+
+<script>
+const floating=document.getElementById("floating");
+
+/* Floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=Math.random()*22+14+"px";
+  h.style.animationDuration=Math.random()*4+6+"s";
+  floating.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+},400);
+
+/* Promise typing */
+
+const promises = [
+  "Ami tore sobsomoy respect korbo, Sono  toi amar shobche dami upohar ❤️",
+  "Ami tor shathe thakbo sob shomoy  tor hashiteo, tor chokher jole oo 🤍",
+  "Ami emon kichu korbo na jate konodin tor regret hoi kare amare choose korchos 💫",
+  "Ami toke jotno korbo amar shob shokti diye karon toi amr prithibi re sono💖",
+  "Ami toke amar hridoye thake vlobashbo chirodin, amar Sono 🌹"
+];
+
+
+let cardIndex=0,charIndex=0;
+
+function typePromise(){
+  if(cardIndex>=promises.length) return;
+  const card=document.getElementById(`p${cardIndex+1}`);
+  if(charIndex<promises[cardIndex].length){
+    card.innerHTML+=promises[cardIndex].charAt(charIndex++);
+    setTimeout(typePromise,35);
+  }else{
+    charIndex=0;
+    cardIndex++;
+    setTimeout(typePromise,700);
+  }
+}
+typePromise();
+
+/* Bottom typing */
+const text="Sono, toi amar aaj, amar kal, ar amar forever 💖";
+let i=0;
+const t=document.getElementById("typing");
+(function typeBottom(){
+  if(i<text.length){
+    t.innerHTML+=text.charAt(i++);
+    setTimeout(typeBottom,70);
+  }
+})();
+
+/* Popup */
+function openHeart(){popup.style.display="flex"}
+function closeHeart(){popup.style.display="none"}
+</script>
+
+</body>
+</html>
